@@ -9,9 +9,9 @@ graph TD
     E2E[End-to-End Tests] --> Integration[Integration Tests]
     Integration --> Unit[Unit Tests]
     
-    classDef small fill:#f9f,stroke:#333,stroke-width:2px;
-    classDef medium fill:#bbf,stroke:#333,stroke-width:2px;
-    classDef large fill:#ddf,stroke:#333,stroke-width:2px;
+    classDef small fill:#ff9999,stroke:#333,stroke-width:2px,color:#000;
+    classDef medium fill:#99ff99,stroke:#333,stroke-width:2px,color:#000;
+    classDef large fill:#9999ff,stroke:#333,stroke-width:2px,color:#000;
     
     class E2E small;
     class Integration medium;
