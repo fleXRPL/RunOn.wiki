@@ -1,18 +1,22 @@
-# RunOn Documentation
+# RunOn! Documentation
 
-## Android Development
-* [Android Architecture](Android-Architecture)
-* [Android Technical Stack](Android-Technical-Stack)
-* [Development Guide](Android-Development-Guide)
-* [Implementation Plan](Android-Implementation-Plan)
+## Overview
+- [Home](Home)
 
-## Backend Infrastructure
-* [AWS Infrastructure](AWS-Infrastructure)
-* [Data Models](Data-Models)
-* [API Specifications](API-Specifications)
+## Technical Documentation
+- [Android Technical Stack](Android-Technical-Stack)
+- [Android Architecture](Android-Architecture)
+- [Architecture Diagrams](Architecture-Diagrams)
+- [Development Guide](Android-Development-Guide)
+- [Implementation Plan](Android-Implementation-Plan)
+- [AWS Infrastructure](AWS-Infrastructure)
+- [Data Models](Data-Models)
+- [API Specifications](API-Specifications)
 
-## Project Documentation
-* [Competitive Analysis](RunOn!-Competitive-Analysis)
-* [Project Plan](RunOn!-Project-Plan)
-* [Prospectus](RunOn!-Prospectus)
-* [Technical Project Plan](RunOn!-Technical-Project-Plan)
+## Design Documentation
+- [UI/UX Design](UI-UX-Design)
+- [Feature Specifications](Feature-Specifications)
+- [Testing Strategy](Testing-Strategy)
+
+## Resources
+- [GitHub Repository](https://github.com/fleXRPL/RunOn)
