@@ -1,3 +1,5 @@
+<img src="images/runon-icon.png" alt="RunOn! Logo" width="100" height="100" align="right"/>
+
 # Welcome to RunOn!
 
 ## Project Overview
