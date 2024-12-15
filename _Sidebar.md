@@ -3,6 +3,10 @@
 ## Overview
 - [Home](Home)
 
+## Project Documentation
+- [Project Plan](Project-Plan)
+- [Business Prospectus](Business-Prospectus)
+
 ## Technical Documentation
 - [Android Technical Stack](Android-Technical-Stack)
 - [Android Architecture](Android-Architecture)
