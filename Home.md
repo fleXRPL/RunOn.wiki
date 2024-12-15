@@ -8,7 +8,7 @@ RunOn! is a mobile application designed to help runners discover and manage loca
 ### Project Documentation
 - [Project Plan](Project-Plan)
 - [Business Prospectus](Business-Prospectus)
-
+- [Competitive Analysis](Competitive-Analysis)
 ### Technical Documentation
 - [Android Technical Stack](Android-Technical-Stack)
 - [Android Architecture](Android-Architecture)
