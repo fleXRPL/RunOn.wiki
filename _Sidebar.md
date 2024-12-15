@@ -7,6 +7,7 @@
 - [Project Plan](Project-Plan)
 - [Business Prospectus](Business-Prospectus)
 - [Competitive Analysis](Competitive-Analysis)
+- [Tools and Resources](Tools-and-Resources)
 
 ## Technical Documentation
 - [Android Technical Stack](Android-Technical-Stack)
