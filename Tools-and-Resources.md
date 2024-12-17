@@ -1,6 +1,32 @@
 # Tools and Resources
 
-## Development Environment
+## Cloud Services
+
+### AWS
+- **Lambda**
+- **API Gateway**
+- **CloudWatch**
+- **S3**
+
+### Google Cloud Platform
+- **Google Search API**
+- **Google Places API**
+- **Google Calendar API**
+- **Google Cloud Console**
+
+### Database
+- **MongoDB Atlas**
+  - Cloud database service
+  - Automatic scaling
+  - Backup and recovery
+
+### Authentication
+- **Auth0**
+  - User authentication
+  - Social login
+  - JWT tokens
+
+## Development Tools
 
 ### IDE
 - **Cursor**
@@ -43,11 +69,20 @@
   - Team collaboration
 
 ## Documentation
+- **Swagger/OpenAPI**
 - **GitHub Wiki**
-  - Technical documentation
-  - Project documentation
-  - Design specifications
-  - Development guides
+- **Postman Documentation**
+
+## API Testing
+- **Postman**
+  - API development
+  - Testing
+  - Documentation
+
+## Monitoring
+- **CloudWatch**
+- **MongoDB Atlas Monitoring**
+- **Google Cloud Console**
 
 ## Future Tools (To Be Added)
 - Backend services (AWS)

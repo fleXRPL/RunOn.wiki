@@ -1,31 +1,45 @@
 # Architecture Diagrams
 
-## System Architecture Overview
+## System Architecture
 ```mermaid
 graph TB
     subgraph "Mobile App"
         UI[UI Layer]
-        VM[ViewModel Layer]
-        REPO[Repository Layer]
-        DB[(Local Database)]
+        API_CLIENT[API Client]
     end
     
-    subgraph "AWS Cloud"
-        API[API Gateway]
-        LAMBDA[Lambda Functions]
-        DDB[(DynamoDB)]
-        S3[S3 Storage]
-        COGNITO[Cognito Auth]
+    subgraph "Cloud Services"
+        API_GATEWAY[AWS API Gateway]
+        LAMBDA[AWS Lambda]
+        AUTH[Auth0]
     end
     
-    UI --> VM
-    VM --> REPO
-    REPO --> DB
-    REPO --> API
-    API --> LAMBDA
-    LAMBDA --> DDB
-    LAMBDA --> S3
-    UI --> COGNITO
+    subgraph "External Services"
+        GOOGLE_SEARCH[Google Search API]
+        GOOGLE_PLACES[Google Places API]
+        GOOGLE_CALENDAR[Google Calendar API]
+    end
+    
+    subgraph "Data Storage"
+        MONGODB[MongoDB Atlas]
+        REDIS[Redis Cache]
+    end
+    
+    UI --> API_CLIENT
+    API_CLIENT --> API_GATEWAY
+    API_GATEWAY --> LAMBDA
+    LAMBDA --> AUTH
+    LAMBDA --> GOOGLE_SEARCH
+    LAMBDA --> GOOGLE_PLACES
+    LAMBDA --> GOOGLE_CALENDAR
+    LAMBDA --> MONGODB
+    LAMBDA --> REDIS
+    
+    classDef external fill:#99ff99,stroke:#333,stroke-width:2px,color:#000
+    classDef internal fill:#9999ff,stroke:#333,stroke-width:2px,color:#000
+    
+    class GOOGLE_SEARCH,GOOGLE_PLACES,GOOGLE_CALENDAR external
+    class UI,API_CLIENT,API_GATEWAY,LAMBDA,AUTH,MONGODB,REDIS internal
 ```
 
 ## Clean Architecture Layers

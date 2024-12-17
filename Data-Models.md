@@ -108,241 +108,241 @@ data class UserStats(
 )
 ```
 
-## Database Schemas
+## Database Schema (MongoDB)
 
-### 1. DynamoDB Tables
-
-#### Events Table
+### User Collection
 ```json
 {
-  "TableName": "Events",
-  "KeySchema": [
-    {
-      "AttributeName": "id",
-      "KeyType": "HASH"
-    }
-  ],
-  "AttributeDefinitions": [
-    {
-      "AttributeName": "id",
-      "AttributeType": "S"
+  "_id": "ObjectId",
+  "auth0Id": "string",
+  "email": "string",
+  "profile": {
+    "name": "string",
+    "location": {
+      "type": "Point",
+      "coordinates": [longitude, latitude]
     },
-    {
-      "AttributeName": "date",
-      "AttributeType": "S"
-    },
-    {
-      "AttributeName": "location",
-      "AttributeType": "S"
+    "preferences": {
+      "searchRadius": "number",
+      "eventTypes": ["string"],
+      "notifications": "boolean"
     }
-  ],
-  "GlobalSecondaryIndexes": [
-    {
-      "IndexName": "DateLocationIndex",
-      "KeySchema": [
-        {
-          "AttributeName": "date",
-          "KeyType": "HASH"
-        },
-        {
-          "AttributeName": "location",
-          "KeyType": "RANGE"
-        }
-      ]
-    }
-  ]
+  },
+  "calendar": {
+    "googleCalendarId": "string?",
+    "syncEnabled": "boolean"
+  },
+  "createdAt": "ISODate",
+  "updatedAt": "ISODate"
 }
 ```
 
-#### Users Table
+### Events Collection
 ```json
 {
-  "TableName": "Users",
-  "KeySchema": [
-    {
-      "AttributeName": "id",
-      "KeyType": "HASH"
-    }
-  ],
-  "AttributeDefinitions": [
-    {
-      "AttributeName": "id",
-      "AttributeType": "S"
-    },
-    {
-      "AttributeName": "email",
-      "AttributeType": "S"
-    }
-  ],
-  "GlobalSecondaryIndexes": [
-    {
-      "IndexName": "EmailIndex",
-      "KeySchema": [
-        {
-          "AttributeName": "email",
-          "KeyType": "HASH"
-        }
-      ]
-    }
-  ]
+  "_id": "ObjectId",
+  "sourceId": "string",
+  "source": "enum('google', 'manual', 'partner')",
+  "title": "string",
+  "description": "string",
+  "location": {
+    "type": "Point",
+    "coordinates": [longitude, latitude],
+    "address": "string"
+  },
+  "date": {
+    "start": "ISODate",
+    "end": "ISODate"
+  },
+  "type": "string",
+  "url": "string",
+  "metadata": {
+    "distance": "string?",
+    "terrain": "string?",
+    "difficulty": "string?",
+    "price": "number?"
+  },
+  "createdAt": "ISODate",
+  "updatedAt": "ISODate"
 }
 ```
 
-## API DTOs
-
-### 1. Request DTOs
-```kotlin
-data class CreateEventRequest(
-    val title: String,
-    val description: String,
-    val date: String,
-    val location: LocationDto,
-    val distance: DistanceDto,
-    val eventType: String,
-    val price: PriceDto?,
-    val registrationDeadline: String?,
-    val participantLimit: Int?
-)
-
-data class UpdateEventRequest(
-    val id: String,
-    val title: String?,
-    val description: String?,
-    val date: String?,
-    val location: LocationDto?,
-    val distance: DistanceDto?,
-    val eventType: String?,
-    val price: PriceDto?,
-    val registrationDeadline: String?,
-    val participantLimit: Int?
-)
-```
-
-### 2. Response DTOs
-```kotlin
-data class EventResponse(
-    val id: String,
-    val title: String,
-    val description: String,
-    val date: String,
-    val location: LocationDto,
-    val distance: DistanceDto,
-    val eventType: String,
-    val organizer: OrganizerDto,
-    val price: PriceDto?,
-    val registrationDeadline: String?,
-    val participantLimit: Int?,
-    val currentParticipants: Int,
-    val status: String,
-    val tags: List<String>,
-    val imageUrl: String?,
-    val websiteUrl: String?
-)
-
-data class UserProfileResponse(
-    val id: String,
-    val displayName: String,
-    val bio: String?,
-    val avatarUrl: String?,
-    val stats: UserStatsDto
-)
-```
-
-## Room Database Entities
-
-### 1. Event Entity
-```kotlin
-@Entity(tableName = "events")
-data class EventEntity(
-    @PrimaryKey
-    val id: String,
-    val title: String,
-    val description: String,
-    val date: Long,
-    val locationJson: String,
-    val distanceValue: Double,
-    val distanceUnit: String,
-    val eventType: String,
-    val organizerJson: String,
-    val priceJson: String?,
-    val registrationDeadline: Long?,
-    val participantLimit: Int?,
-    val currentParticipants: Int,
-    val status: String,
-    val tagsJson: String,
-    val imageUrl: String?,
-    val websiteUrl: String?,
-    val createdAt: Long,
-    val updatedAt: Long
-)
-```
-
-### 2. User Entity
-```kotlin
-@Entity(tableName = "users")
-data class UserEntity(
-    @PrimaryKey
-    val id: String,
-    val email: String,
-    val profileJson: String,
-    val preferencesJson: String,
-    val statsJson: String,
-    val createdAt: Long,
-    val updatedAt: Long
-)
-```
-
-## Data Mappers
-
-### 1. Event Mappers
-```kotlin
-fun EventEntity.toDomain(): Event {
-    return Event(
-        id = id,
-        title = title,
-        description = description,
-        date = LocalDateTime.ofInstant(
-            Instant.ofEpochMilli(date),
-            ZoneId.systemDefault()
-        ),
-        location = Json.decodeFromString(locationJson),
-        // ... other mappings
-    )
+### UserEvents Collection
+```json
+{
+  "_id": "ObjectId",
+  "userId": "ObjectId",
+  "eventId": "ObjectId",
+  "status": "enum('interested', 'registered', 'completed')",
+  "calendarSync": "boolean",
+  "notes": "string?",
+  "createdAt": "ISODate",
+  "updatedAt": "ISODate"
 }
+```
 
-fun Event.toEntity(): EventEntity {
-    return EventEntity(
-        id = id,
-        title = title,
-        description = description,
-        date = date.toInstant(ZoneOffset.UTC).toEpochMilli(),
-        locationJson = Json.encodeToString(location),
-        // ... other mappings
-    )
+## Cache Structure (Redis)
+
+### Event Cache
+```typescript
+// Key: event:{eventId}
+// TTL: 15 minutes
+interface EventCache {
+  id: string;
+  title: string;
+  date: ISOString;
+  location: {
+    lat: number;
+    lng: number;
+    address: string;
+  };
 }
+```
+
+### Search Results Cache
+```typescript
+// Key: search:{location}:{radius}:{types}
+// TTL: 5 minutes
+interface SearchCache {
+  events: string[]; // Array of event IDs
+  timestamp: ISOString;
+}
+```
+
+### User Preferences Cache
+```typescript
+// Key: user:{userId}:preferences
+// TTL: 1 hour
+interface PreferencesCache {
+  location: {
+    lat: number;
+    lng: number;
+    radius: number;
+  };
+  eventTypes: string[];
+}
+```
+
+## API Response Models
+
+### Event Response
+```typescript
+interface EventResponse {
+  id: string;
+  title: string;
+  description: string;
+  date: {
+    start: ISOString;
+    end: ISOString;
+  };
+  location: {
+    lat: number;
+    lng: number;
+    address: string;
+  };
+  type: string;
+  url: string;
+  metadata?: {
+    distance?: string;
+    terrain?: string;
+    difficulty?: string;
+    price?: number;
+  };
+}
+```
+
+### Search Response
+```typescript
+interface SearchResponse {
+  events: EventResponse[];
+  pagination: {
+    total: number;
+    page: number;
+    pageSize: number;
+    hasMore: boolean;
+  };
+  metadata: {
+    location: {
+      lat: number;
+      lng: number;
+      radius: number;
+    };
+    filters: {
+      types: string[];
+      dateRange?: {
+        start: ISOString;
+        end: ISOString;
+      };
+    };
+  };
+}
+```
+
+## Indexes
+
+### MongoDB Indexes
+```javascript
+// Events Collection
+db.events.createIndex({ "location": "2dsphere" });
+db.events.createIndex({ "date.start": 1 });
+db.events.createIndex({ "sourceId": 1 }, { unique: true });
+
+// Users Collection
+db.users.createIndex({ "auth0Id": 1 }, { unique: true });
+db.users.createIndex({ "profile.location": "2dsphere" });
+
+// UserEvents Collection
+db.userEvents.createIndex({ "userId": 1, "eventId": 1 }, { unique: true });
+db.userEvents.createIndex({ "userId": 1, "status": 1 });
 ```
 
 ## Data Validation
 
-### 1. Validation Rules
-```kotlin
-object ValidationRules {
-    const val MIN_TITLE_LENGTH = 3
-    const val MAX_TITLE_LENGTH = 100
-    const val MAX_DESCRIPTION_LENGTH = 1000
-    const val MIN_PRICE = 0.0
-    const val MAX_PARTICIPANTS = 50000
+### MongoDB Validation Rules
+```javascript
+{
+  validator: {
+    $jsonSchema: {
+      bsonType: "object",
+      required: ["title", "date", "location"],
+      properties: {
+        title: {
+          bsonType: "string",
+          description: "must be a string and is required"
+        },
+        location: {
+          bsonType: "object",
+          required: ["type", "coordinates"],
+          properties: {
+            type: { enum: ["Point"] },
+            coordinates: {
+              bsonType: ["array"],
+              minItems: 2,
+              maxItems: 2,
+              items: { bsonType: "double" }
+            }
+          }
+        }
+      }
+    }
+  }
 }
 ```
 
-### 2. Validation Extensions
-```kotlin
-fun CreateEventRequest.validate(): Result<Unit> {
-    return runCatching {
-        require(title.length in MIN_TITLE_LENGTH..MAX_TITLE_LENGTH) {
-            "Title length must be between $MIN_TITLE_LENGTH and $MAX_TITLE_LENGTH"
-        }
-        // ... other validations
-    }
+## Data Migration Strategies
+
+### Version Control
+```javascript
+{
+  "_id": "ObjectId",
+  "version": "number",
+  "appliedAt": "ISODate",
+  "description": "string"
 }
 ```
+
+### Backup Strategy
+- Daily automated backups
+- Point-in-time recovery enabled
+- 7-day retention period
+- Cross-region backup for disaster recovery

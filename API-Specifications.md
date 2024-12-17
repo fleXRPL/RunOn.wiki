@@ -1,309 +1,199 @@
 # API Specifications
 
 ## Overview
-The RunOn! API follows REST principles and uses JSON for request/response payloads. All endpoints are secured using AWS Cognito authentication.
-
-## Base URL
-```
-https://api.runon.app/v1
-```
+RunOn! API is built on AWS API Gateway with Lambda functions, integrating various Google APIs and other services.
 
 ## Authentication
-All requests must include an Authorization header with a valid JWT token:
-```http
-Authorization: Bearer <token>
+- **Provider:** Auth0
+- **Type:** JWT Bearer tokens
+- **Flows:** OAuth 2.0 with social login support
+
+## External API Integrations
+
+### Google Search API
+```json
+{
+  "endpoint": "https://api.google.com/search",
+  "parameters": {
+    "query": "running events near {location}",
+    "type": "event",
+    "radius": "number (km)"
+  },
+  "response": {
+    "events": [{
+      "title": "string",
+      "date": "ISO8601",
+      "location": {
+        "lat": "number",
+        "lng": "number",
+        "address": "string"
+      },
+      "description": "string",
+      "url": "string"
+    }]
+  }
+}
 ```
 
-## Endpoints
+### Google Places API
+```json
+{
+  "endpoint": "https://maps.googleapis.com/maps/api/place",
+  "methods": {
+    "nearby": "/nearbysearch/json",
+    "details": "/details/json"
+  },
+  "parameters": {
+    "location": "lat,lng",
+    "radius": "number",
+    "type": "event_venue"
+  }
+}
+```
+
+### Google Calendar API
+```json
+{
+  "endpoint": "https://www.googleapis.com/calendar/v3",
+  "methods": {
+    "events": {
+      "insert": "POST /calendars/{calendarId}/events",
+      "list": "GET /calendars/{calendarId}/events",
+      "update": "PUT /calendars/{calendarId}/events/{eventId}"
+    }
+  }
+}
+```
+
+## RunOn! API Endpoints
 
 ### Events
+```yaml
+/api/v1/events:
+  get:
+    description: Get events based on location and preferences
+    parameters:
+      - name: location
+        in: query
+        required: true
+      - name: radius
+        in: query
+        default: 50
+      - name: types
+        in: query
+        description: Event types to include
+    responses:
+      200:
+        description: List of events
+        schema: EventList
+      401:
+        description: Unauthorized
+      403:
+        description: Forbidden
 
-#### 1. List Events
-```http
-GET /events
+  post:
+    description: Save event to user's calendar
+    parameters:
+      - name: eventId
+        in: body
+        required: true
+    responses:
+      201:
+        description: Event saved
+      401:
+        description: Unauthorized
 ```
 
-**Query Parameters:**
+### User Preferences
+```yaml
+/api/v1/preferences:
+  get:
+    description: Get user preferences
+    responses:
+      200:
+        description: User preferences
+        schema: UserPreferences
+      401:
+        description: Unauthorized
+
+  put:
+    description: Update user preferences
+    parameters:
+      - name: preferences
+        in: body
+        required: true
+        schema: UserPreferences
+    responses:
+      200:
+        description: Preferences updated
+      401:
+        description: Unauthorized
+```
+
+## Data Models
+
+### Event
 ```typescript
-{
-  location?: string;        // City or coordinates
-  radius?: number;          // Search radius in km
-  date?: string;            // ISO date string
-  type?: EventType;         // Race, FunRun, etc.
-  distance?: number;        // Distance in km
-  page?: number;            // Page number (default: 1)
-  limit?: number;          // Items per page (default: 20)
+interface Event {
+  id: string;
+  title: string;
+  description: string;
+  date: ISO8601String;
+  location: {
+    lat: number;
+    lng: number;
+    address: string;
+  };
+  type: EventType;
+  url: string;
+  source: 'google' | 'manual' | 'partner';
 }
 ```
 
-**Response:**
-```json
-{
-  "data": [
-    {
-      "id": "evt_123",
-      "title": "City Marathon 2025",
-      "description": "Annual city marathon",
-      "date": "2025-03-15T08:00:00Z",
-      "location": {
-        "name": "City Center",
-        "coordinates": {
-          "latitude": 40.7128,
-          "longitude": -74.0060
-        }
-      },
-      "distance": {
-        "value": 42.2,
-        "unit": "KILOMETERS"
-      }
-    }
-  ],
-  "pagination": {
-    "currentPage": 1,
-    "totalPages": 5,
-    "totalItems": 100
-  }
-}
-```
-
-#### 2. Get Event Details
-```http
-GET /events/{eventId}
-```
-
-**Response:**
-```json
-{
-  "id": "evt_123",
-  "title": "City Marathon 2025",
-  "description": "Annual city marathon",
-  "date": "2025-03-15T08:00:00Z",
-  "location": {
-    "name": "City Center",
-    "address": "123 Main St",
-    "city": "New York",
-    "state": "NY",
-    "country": "USA",
-    "postalCode": "10001",
-    "coordinates": {
-      "latitude": 40.7128,
-      "longitude": -74.0060
-    }
-  },
-  "distance": {
-    "value": 42.2,
-    "unit": "KILOMETERS"
-  },
-  "eventType": "RACE",
-  "organizer": {
-    "id": "org_123",
-    "name": "City Sports Association",
-    "contact": {
-      "email": "info@citysports.org",
-      "phone": "+1234567890"
-    }
-  },
-  "price": {
-    "amount": 50.00,
-    "currency": "USD"
-  },
-  "registrationDeadline": "2025-03-01T23:59:59Z",
-  "participantLimit": 1000,
-  "currentParticipants": 750,
-  "status": "UPCOMING"
-}
-```
-
-#### 3. Create Event
-```http
-POST /events
-```
-
-**Request Body:**
-```json
-{
-  "title": "New Marathon Event",
-  "description": "Description of the event",
-  "date": "2025-04-01T09:00:00Z",
-  "location": {
-    "name": "Central Park",
-    "address": "Central Park West",
-    "city": "New York",
-    "state": "NY",
-    "country": "USA",
-    "postalCode": "10024",
-    "coordinates": {
-      "latitude": 40.7829,
-      "longitude": -73.9654
-    }
-  },
-  "distance": {
-    "value": 42.2,
-    "unit": "KILOMETERS"
-  },
-  "eventType": "RACE",
-  "price": {
-    "amount": 45.00,
-    "currency": "USD"
-  },
-  "registrationDeadline": "2025-03-15T23:59:59Z",
-  "participantLimit": 500
-}
-```
-
-### User Management
-
-#### 1. Get User Profile
-```http
-GET /users/{userId}
-```
-
-**Response:**
-```json
-{
-  "id": "usr_123",
-  "displayName": "JohnRunner",
-  "profile": {
-    "firstName": "John",
-    "lastName": "Doe",
-    "bio": "Marathon enthusiast",
-    "avatarUrl": "https://example.com/avatar.jpg",
-    "location": {
-      "city": "New York",
-      "country": "USA"
-    }
-  },
-  "stats": {
-    "eventsParticipated": 12,
-    "totalDistance": {
-      "value": 126.6,
-      "unit": "KILOMETERS"
-    },
-    "achievements": [
-      {
-        "id": "ach_123",
-        "name": "Marathon Finisher",
-        "description": "Completed first marathon",
-        "dateEarned": "2024-12-01T14:30:00Z"
-      }
-    ]
-  }
-}
-```
-
-#### 2. Update User Preferences
-```http
-PATCH /users/{userId}/preferences
-```
-
-**Request Body:**
-```json
-{
-  "preferredDistances": [
-    {
-      "value": 42.2,
-      "unit": "KILOMETERS"
-    },
-    {
-      "value": 21.1,
-      "unit": "KILOMETERS"
-    }
-  ],
-  "preferredEventTypes": ["RACE", "TRAIL"],
-  "maxTravelDistance": {
-    "value": 50,
-    "unit": "KILOMETERS"
-  },
-  "notificationSettings": {
-    "eventReminders": true,
-    "registrationDeadlines": true,
-    "friendActivity": true
-  }
-}
-```
-
-### Event Registration
-
-#### 1. Register for Event
-```http
-POST /events/{eventId}/registrations
-```
-
-**Request Body:**
-```json
-{
-  "userId": "usr_123",
-  "registrationType": "STANDARD",
-  "additionalInfo": {
-    "shirtSize": "M",
-    "emergencyContact": {
-      "name": "Jane Doe",
-      "phone": "+1234567890"
-    }
-  }
-}
-```
-
-## Error Responses
-
-### Standard Error Format
-```json
-{
-  "error": {
-    "code": "INVALID_REQUEST",
-    "message": "Invalid request parameters",
-    "details": [
-      {
-        "field": "date",
-        "message": "Must be a future date"
-      }
-    ]
-  }
-}
-```
-
-### Common Error Codes
+### UserPreferences
 ```typescript
-enum ErrorCode {
-  INVALID_REQUEST = "INVALID_REQUEST",
-  UNAUTHORIZED = "UNAUTHORIZED",
-  FORBIDDEN = "FORBIDDEN",
-  NOT_FOUND = "NOT_FOUND",
-  CONFLICT = "CONFLICT",
-  INTERNAL_ERROR = "INTERNAL_ERROR"
+interface UserPreferences {
+  location: {
+    lat: number;
+    lng: number;
+    radius: number;
+  };
+  eventTypes: EventType[];
+  notifications: boolean;
+  calendar: {
+    sync: boolean;
+    calendarId?: string;
+  };
 }
 ```
 
 ## Rate Limiting
-- 100 requests per minute per user
-- 1000 requests per hour per user
-- Headers included in response:
-```http
-X-RateLimit-Limit: 100
-X-RateLimit-Remaining: 95
-X-RateLimit-Reset: 1640995200
-```
+- Standard tier: 60 requests per minute
+- Premium tier: 300 requests per minute
 
-## Versioning
-API versioning is handled through the URL path:
-```
-/v1/ - Current stable version
-/v2/ - Beta features (if available)
-```
+## Caching
+- Redis cache for frequently accessed data
+- Cache invalidation: 15 minutes for event listings
+- Persistent cache for static data
 
-## Pagination
-All list endpoints support pagination with the following parameters:
-```typescript
+## Error Handling
+```json
 {
-  page: number;      // Page number (1-based)
-  limit: number;     // Items per page (default: 20, max: 100)
+  "error": {
+    "code": "string",
+    "message": "string",
+    "details": "object (optional)"
+  }
 }
 ```
 
-## Data Types
-```typescript
-type UUID = string;
-type ISO8601 = string;
-type Currency = string; // ISO 4217
-type CountryCode = string; // ISO 3166-1 alpha-2
-```
+## API Versioning
+- Version in URL path (/api/v1/)
+- Semantic versioning
+- Backward compatibility guaranteed within major version
+
+## Security
+- HTTPS only
+- JWT validation
+- Rate limiting
+- Request signing for premium features

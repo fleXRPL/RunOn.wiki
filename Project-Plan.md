@@ -54,48 +54,67 @@ Run On! is a mobile app designed to be the ultimate tool for runners to discover
 - App Store listing with optimized description and visuals.
 - Basic marketing materials (social media assets).
 
-## 5. Project Timeline/Schedule
-| Phase | Tasks | Start Date | End Date | Assigned To | Status |
-|-------|-------|------------|----------|-------------|--------|
-| Phase 1: Planning & Design (2 weeks) | Market research & competitive analysis | 01/01/2025 | 01/14/2025 | garotm | Not Started |
-|  | User persona development | 01/01/2025 | 01/07/2025 | garotm | Not Started |
-|  | Wireframing and UI/UX design | 01/08/2025 | 01/14/2025 | garotm | Not Started |
-| Phase 2: Development (6 weeks) | Database design and setup (cloud database) | 01/15/2025 | 01/21/2025 | garotm | Not Started |
-|  | Web scraping implementation (Python & BeautifulSoup) | 01/22/2025 | 02/05/2025 | garotm | Not Started |
-|  | Core app development (Swift, iOS) | 02/05/2025 | 02/26/2025 | garotm | Not Started |
-|  | Calendar and social features | 02/12/2025 | 02/26/2025 | garotm | Not Started |
-| Phase 3: Testing & QA (2 weeks) | Unit and integration testing | 02/27/2025 | 03/12/2025 | garotm | Not Started |
-|  | User acceptance testing (beta) | 03/13/2025 | 03/26/2025 | Beta Testers | Not Started |
-| Phase 4: Launch & Marketing (1 week) | App store submission | 03/27/2025 | 03/31/2025 | garotm | Not Started |
-|  | Initial marketing campaign (social media) | 03/27/2025 | 03/31/2025 | garotm | Not Started |
+## 5. Revised Technical Approach
 
-## 6. Project Budget
-| Item | Estimated Cost (USD) |
-|------|----------------------|
-| Apple Developer Account | $99 (annual) |
-| Cloud Database (e.g., Firebase, Supabase) | $0 - $50 (depending on usage) |
-| Web scraping tools/services (if needed) | $0 - $100 (depending on usage) |
-| Marketing & advertising | $0 - $200 (initial social media campaigns) |
-| **Total** | **$99 - $449** |
+### Backend-First Strategy
+- Focus on robust API development before UI
+- Leverage existing services and APIs
+- Build modular, testable components
+- Use serverless architecture where possible
 
-## 7. Project Risks
+### Technology Stack
+1. **Core Services:**
+   - AWS Lambda for serverless functions
+   - Google Cloud Platform for APIs
+   - Firebase/Supabase for real-time features
+   - MongoDB Atlas for database
+
+2. **External APIs:**
+   - Google Search API for event discovery
+   - Google Places API for location services
+   - Google Calendar API for calendar integration
+   - Auth0 for authentication
+
+## 6. Revised Project Timeline
+| Phase | Tasks | Start Date | End Date | Status |
+|-------|-------|------------|----------|---------|
+| **Phase 1: Backend Foundation** |
+| Setup | Cloud infrastructure setup | 01/01/2025 | 01/07/2025 | Not Started |
+| APIs | External API integration | 01/08/2025 | 01/21/2025 | Not Started |
+| Core | Core backend services | 01/22/2025 | 02/15/2025 | Not Started |
+| **Phase 2: Frontend Development** |
+| UI/UX | Design and prototyping | 02/16/2025 | 02/28/2025 | Not Started |
+| Mobile | Android app development | 03/01/2025 | 03/20/2025 | Not Started |
+| Testing | Integration testing | 03/21/2025 | 03/31/2025 | Not Started |
+
+## 7. Revised Budget
+| Item | Monthly Cost (USD) | Annual Cost |
+|------|-------------------|-------------|
+| AWS Services | $50-100 | $600-1,200 |
+| Google Cloud APIs | $100-200 | $1,200-2,400 |
+| Auth0 | $23 | $276 |
+| MongoDB Atlas | $57 | $684 |
+| Developer Account | - | $99 |
+| **Total** | **$230-380** | **$2,859-4,659** |
+
+## 8. Project Risks
 - Web scraping challenges: Websites changing their structure, requiring adjustments to the scraping logic.
 - Competition: Existing running event platforms or apps.
 - User adoption: Attracting and retaining a critical mass of users.
 
-## 8. Risk Mitigation Strategies
+## 9. Risk Mitigation Strategies
 - Flexible scraping system: Design a scraper that can be easily adapted.
 - Differentiation: Focus on unique features or a niche audience (e.g., trail running).
 - Effective marketing: Target the right users through relevant channels (running groups, social media).
 - Community building: Foster a strong community to increase engagement (e.g., in-app challenges, group discussions).
 
-## 9. Communication Plan
+## 10. Communication Plan
 - Since garotm is the sole developer, the communication plan will focus on:
   - Maintaining detailed documentation of the development process.
   - Using a project management tool (Trello, Asana, etc.) to track tasks and progress.
   - Regularly seeking feedback from potential users or beta testers.
 
-## 10. Project Success Metrics
+## 11. Project Success Metrics
 - Number of app downloads.
 - Active users (daily, monthly).
 - User engagement (time spent in-app, features used).
