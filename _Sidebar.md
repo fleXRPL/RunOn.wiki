@@ -18,7 +18,7 @@
 - [Data Models](Data-Models)
 - [API Specifications](API-Specifications)
 
-## Infrastructre
+## Infrastructure
 - [Cloud Platform Comparison](Cloud-Platform-Comparison)
 - [AWS Infrastructure](AWS-Infrastructure)
 - [GCP Infrastructure](GCP-Infrastructure)
