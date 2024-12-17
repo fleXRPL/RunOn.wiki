@@ -19,9 +19,13 @@ RunOn! is a mobile application designed to help runners discover and manage loca
 - [Architecture Diagrams](Architecture-Diagrams)
 - [Development Guide](Android-Development-Guide)
 - [Implementation Plan](Android-Implementation-Plan)
-- [AWS Infrastructure](AWS-Infrastructure)
 - [Data Models](Data-Models)
 - [API Specifications](API-Specifications)
+
+## Infrastructure
+- [Cloud Platform Comparison](Cloud-Platform-Comparison)
+- [AWS Infrastructure](AWS-Infrastructure)
+- [GCP Infrastructure](GCP-Infrastructure)
 
 ### Design Documentation
 - [UI/UX Design](UI-UX-Design)
