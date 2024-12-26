@@ -72,20 +72,6 @@ RunOn/
 
    ```bash
    bash scripts/format_and_lint.sh
-   ```
-
-## Contact
-
-**Project Lead:** garotm  
-**Repository:** [fleXRPL/RunOn](https://github.com/fleXRPL/RunOn)
-
-## License
-
-This project is licensed under the MIT License - see the [LICENSE](https://github.com/fleXRPL/RunOn/blob/main/LICENSE) file for details.
-
-# RunOn Wiki
-
-## Quick Start
 
 ### Android Development
 
@@ -117,3 +103,12 @@ Key Features:
 - Jetpack Compose UI
 - 100% Kotlin codebase
 - Comprehensive test coverage
+
+## Contact
+
+**Project Lead:** garotm  
+**Repository:** [fleXRPL/RunOn](https://github.com/fleXRPL/RunOn)
+
+## License
+
+This project is licensed under the MIT License - see the [LICENSE](https://github.com/fleXRPL/RunOn/blob/main/LICENSE) file for details.
