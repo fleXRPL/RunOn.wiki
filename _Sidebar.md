@@ -1,32 +1,23 @@
-# RunOn! Documentation
+# RunOn Documentation
 
-## Overview
-- [Home](Home)
+## MVP Documentation
+- [MVP Overview](MVP-Overview)
+- [MVP Architecture](MVP-Architecture)
+- [MVP Implementation](MVP-Implementation)
+- [MVP Testing Strategy](MVP-Testing-Strategy)
 
-## Project Documentation
-- [Project Plan](Project-Plan)
-- [Business Prospectus](Business-Prospectus)
-- [Competitive Analysis](Competitive-Analysis)
-- [Tools and Resources](Tools-and-Resources)
-
-## Technical Documentation
-- [Android Technical Stack](Android-Technical-Stack)
-- [Android Architecture](Android-Architecture)
-- [Architecture Diagrams](Architecture-Diagrams)
-- [Development Guide](Android-Development-Guide)
-- [Implementation Plan](Android-Implementation-Plan)
-- [Data Models](Data-Models)
+## Core Documentation
+- [Development Guide](Development-Guide)
 - [API Specifications](API-Specifications)
+- [Infrastructure](Infrastructure)
 
-## Infrastructure
-- [Cloud Platform Comparison](Cloud-Platform-Comparison)
-- [AWS Infrastructure](AWS-Infrastructure)
-- [GCP Infrastructure](GCP-Infrastructure)
+## Archived (Full-Featured)
+<details>
+<summary>Full-Featured Documentation</summary>
 
-## Design Documentation
-- [UI/UX Design](UI-UX-Design)
-- [Feature Specifications](Feature-Specifications)
-- [Testing Strategy](Testing-Strategy)
-
-## Resources
-- [GitHub Repository](https://github.com/fleXRPL/RunOn)
+- [Android Technical Stack](Android-Technical-Stack) (Archived)
+- [Android Architecture](Android-Architecture) (Archived)
+- [Business Prospectus](Business-Prospectus) (Archived)
+- [Feature Specifications](Feature-Specifications) (Archived)
+- [UI/UX Design](UI-UX-Design) (Archived)
+</details>

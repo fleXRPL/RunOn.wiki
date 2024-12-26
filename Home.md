@@ -3,55 +3,69 @@
 # Welcome to RunOn!
 
 ## Project Overview
-RunOn! is a mobile application designed to help runners discover and manage local running events. The app combines comprehensive event discovery with an intuitive calendar interface, social features, and personalized recommendations.
+RunOn! is currently in MVP development with a backend-first approach, focusing on core functionality and test coverage.
+
+## MVP Status
+- **Current Phase:** Backend Development
+- **Focus:** 100% Test Coverage
+- **Key Features:**
+  - Event discovery using Google Search API
+  - Google Calendar integration
+  - Simple user authentication
+
+## Project Structure
+```
+RunOn/
+├── .github/
+│   └── workflows/
+│       └── build.yml       # CI/CD pipeline
+├── backend/
+│   ├── functions/         # Core functionality
+│   ├── models/           # Data models
+│   ├── tests/            # Test suite
+│   └── scripts/          # Development tools
+└── README.md
+```
 
 ## Documentation
 
-### Project Documentation
-- [Project Plan](Project-Plan)
-- [Business Prospectus](Business-Prospectus)
-- [Competitive Analysis](Competitive-Analysis)
-- [Tools and Resources](Tools-and-Resources)
+### MVP Documentation
+- [MVP Overview](MVP-Overview)
+- [MVP Architecture](MVP-Architecture)
+- [MVP Implementation](MVP-Implementation)
+- [MVP Testing Strategy](MVP-Testing-Strategy)
 
-### Technical Documentation
-- [Android Technical Stack](Android-Technical-Stack)
-- [Android Architecture](Android-Architecture)
-- [Architecture Diagrams](Architecture-Diagrams)
-- [Development Guide](Android-Development-Guide)
-- [Implementation Plan](Android-Implementation-Plan)
-- [Data Models](Data-Models)
+### Core Documentation
+- [Development Guide](Development-Guide)
 - [API Specifications](API-Specifications)
+- [Infrastructure](Infrastructure)
 
-## Infrastructure
-- [Cloud Platform Comparison](Cloud-Platform-Comparison)
-- [AWS Infrastructure](AWS-Infrastructure)
-- [GCP Infrastructure](GCP-Infrastructure)
-
-### Design Documentation
-- [UI/UX Design](UI-UX-Design)
-- [Feature Specifications](Feature-Specifications)
-- [Testing Strategy](Testing-Strategy)
-
-## Key Features
-- 🔍 **Event Discovery:** Comprehensive database of running events
-- 📅 **Calendar Integration:** Easy event tracking and management
-- 👥 **Social Features:** Connect with other runners
-- 🎯 **Personalized Recommendations:** Tailored event suggestions
-- 📍 **Location Awareness:** Find nearby events
-- 👥 **Group Management:** Organize and coordinate with running groups
-
-## Project Status
-🚀 **Current Phase:** Initial Development
-📅 **Target Launch:** March 31st, 2025
+### Quality Metrics
+[![Build and Test](https://github.com/fleXRPL/RunOn/actions/workflows/build.yml/badge.svg)](https://github.com/fleXRPL/RunOn/actions/workflows/build.yml)
+[![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=fleXRPL_RunOn&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=fleXRPL_RunOn)
+[![Coverage](https://sonarcloud.io/api/project_badges/measure?project=fleXRPL_RunOn&metric=coverage&branch=mvp)](https://sonarcloud.io/summary/new_code?id=fleXRPL_RunOn&branch=mvp)
 
 ## Getting Started
-1. Review the [Development Guide](Android-Development-Guide)
-2. Set up your development environment
-3. Clone the repository
-4. Follow the project setup instructions
+1. Clone the repository
+   ```bash
+   git clone https://github.com/fleXRPL/RunOn.git
+   cd RunOn
+   ```
+
+2. Set up development environment
+   ```bash
+   cd backend
+   pip install -r requirements.txt
+   pip install -r requirements-dev.txt
+   ```
+
+3. Run tests and checks
+   ```bash
+   bash scripts/format_and_lint.sh
+   ```
 
 ## Contact
-**Project Lead:** garotm
+**Project Lead:** garotm  
 **Repository:** [fleXRPL/RunOn](https://github.com/fleXRPL/RunOn)
 
 ## License
