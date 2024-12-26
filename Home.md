@@ -3,9 +3,11 @@
 # Welcome to RunOn!
 
 ## Project Overview
+
 RunOn! is currently in MVP development with a backend-first approach, focusing on core functionality and test coverage.
 
 ## MVP Status
+
 - **Current Phase:** Backend Development
 - **Focus:** 100% Test Coverage
 - **Key Features:**
@@ -13,46 +15,53 @@ RunOn! is currently in MVP development with a backend-first approach, focusing o
   - Google Calendar integration
   - Simple user authentication
 
-## Project Structure
-```
+## Project Structure - Backend
+
+```bash
 RunOn/
 ├── .github/
 │   └── workflows/
 │       └── build.yml       # CI/CD pipeline
 ├── backend/
-│   ├── functions/         # Core functionality
-│   ├── models/           # Data models
-│   ├── tests/            # Test suite
-│   └── scripts/          # Development tools
+│   ├── functions/          # Core functionality
+│   ├── models/             # Data models
+│   ├── tests/              # Test suite
+│   └── scripts/            # Development tools
 └── README.md
 ```
 
 ## Documentation
 
 ### MVP Documentation
+
 - [MVP Overview](MVP-Overview)
 - [MVP Architecture](MVP-Architecture)
 - [MVP Implementation](MVP-Implementation)
 - [MVP Testing Strategy](MVP-Testing-Strategy)
 
 ### Core Documentation
+
 - [Development Guide](Development-Guide)
 - [API Specifications](API-Specifications)
 - [Infrastructure](Infrastructure)
 
 ### Quality Metrics
+
 [![Build and Test](https://github.com/fleXRPL/RunOn/actions/workflows/build.yml/badge.svg)](https://github.com/fleXRPL/RunOn/actions/workflows/build.yml)
 [![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=fleXRPL_RunOn&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=fleXRPL_RunOn)
 [![Coverage](https://sonarcloud.io/api/project_badges/measure?project=fleXRPL_RunOn&metric=coverage)](https://sonarcloud.io/summary/new_code?id=fleXRPL_RunOn)
 
 ## Getting Started
+
 1. Clone the repository
+
    ```bash
    git clone https://github.com/fleXRPL/RunOn.git
    cd RunOn
    ```
 
 2. Set up development environment
+
    ```bash
    cd backend
    pip install -r requirements.txt
@@ -60,13 +69,51 @@ RunOn/
    ```
 
 3. Run tests and checks
+
    ```bash
    bash scripts/format_and_lint.sh
    ```
 
 ## Contact
+
 **Project Lead:** garotm  
 **Repository:** [fleXRPL/RunOn](https://github.com/fleXRPL/RunOn)
 
 ## License
+
 This project is licensed under the MIT License - see the [LICENSE](https://github.com/fleXRPL/RunOn/blob/main/LICENSE) file for details.
+
+# RunOn Wiki
+
+## Quick Start
+
+### Android Development
+
+```bash
+git clone https://github.com/fleXRPL/RunOn.git
+cd RunOn
+./android/scripts/setup.sh
+```
+
+## Project Structure - Android
+
+```bash
+android/
+├── app/                            # Main application module
+│   ├── src/
+│   │   ├── main/kotlin/
+│   │   │   └── com/flexrpl/runon/
+│   │   │       ├── data/           # Data layer: repositories & models
+│   │   │       ├── domain/         # Business logic & use cases
+│   │   │       └── ui/             # Presentation layer using Jetpack Compose
+│   │   └── test/                   # Unit & integration tests
+│   └── config/                     # Project configuration
+└── scripts/                        # Development & CI/CD scripts
+```
+
+Key Features:
+
+- Clean Architecture implementation
+- Jetpack Compose UI
+- 100% Kotlin codebase
+- Comprehensive test coverage
