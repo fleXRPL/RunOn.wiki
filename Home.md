@@ -52,6 +52,7 @@ RunOn/
 
 [![Build and Test](https://github.com/fleXRPL/RunOn/actions/workflows/build.yml/badge.svg)](https://github.com/fleXRPL/RunOn/actions/workflows/build.yml)
 [![Android CI](https://github.com/fleXRPL/RunOn/actions/workflows/android.yml/badge.svg)](https://github.com/fleXRPL/RunOn/actions/workflows/android.yml)
+[![iOS CI](https://github.com/fleXRPL/RunOn/actions/workflows/ios.yml/badge.svg)](https://github.com/fleXRPL/RunOn/actions/workflows/ios.yml)
 [![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=fleXRPL_RunOn&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=fleXRPL_RunOn)
 [![Coverage](https://sonarcloud.io/api/project_badges/measure?project=fleXRPL_RunOn&metric=coverage)](https://sonarcloud.io/summary/new_code?id=fleXRPL_RunOn)
 [![Maintainability Rating](https://sonarcloud.io/api/project_badges/measure?project=fleXRPL_RunOn&metric=sqale_rating)](https://sonarcloud.io/summary/new_code?id=fleXRPL_RunOn)
@@ -91,8 +92,21 @@ cd RunOn
 ### iOS Development
 
 ```bash
+# Clone the repository
 git clone https://github.com/fleXRPL/RunOn.git
 cd RunOn/ios/RunOn
+
+# Open in Xcode
+xed .
+
+# Alternative: Open using Finder
+open RunOn.xcodeproj
+
+# Build Requirements
+- Xcode 15.2 or later
+- iOS 17.0+ deployment target
+- Active Apple Developer account
+- Google Cloud OAuth 2.0 credentials
 ```
 
 ## Project Structure - iOS
