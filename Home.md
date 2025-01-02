@@ -80,6 +80,13 @@ RunOn/
 
    ```bash
    bash scripts/format_and_lint.sh
+   ```
+
+4. Start local development server
+
+   ```bash
+   bash scripts/run_local.sh
+   ```
 
 ### Android Development
 
