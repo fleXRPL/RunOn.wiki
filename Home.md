@@ -8,12 +8,15 @@ RunOn! is currently in MVP development with a backend-first approach, focusing o
 
 ## MVP Status
 
-- **Current Phase:** Backend Development
-- **Focus:** 100% Test Coverage
+- **Current Phase:** Backend Development & iOS Frontend
+- **Focus:** 
+  - Backend: 100% Test Coverage
+  - iOS: Native SwiftUI Implementation
 - **Key Features:**
   - Event discovery using Google Search API
   - Google Calendar integration
-  - Simple user authentication
+  - Google Sign-In authentication
+  - Native iOS user interface
 
 ## Project Structure - Backend
 
@@ -84,6 +87,39 @@ git clone https://github.com/fleXRPL/RunOn.git
 cd RunOn
 ./android/scripts/setup.sh
 ```
+
+### iOS Development
+
+```bash
+git clone https://github.com/fleXRPL/RunOn.git
+cd RunOn/ios/RunOn
+```
+
+## Project Structure - iOS
+
+```bash
+ios/
+├── RunOn/                          # Main iOS application
+│   ├── RunOn/
+│   │   ├── App/                    # Main app entry point
+│   │   ├── Features/               # Feature modules
+│   │   │   ├── Authentication/     # Google Sign-In
+│   │   │   ├── Events/             # Event management
+│   │   │   └── Search/             # Event search
+│   │   └── Core/                   # Shared components
+│   │       ├── Models/             # Data models
+│   │       ├── Network/            # API client
+│   │       ├── Services/           # Business logic
+│   │       └── Views/              # Reusable views
+│   └── RunOnTests/                 # Unit & UI tests
+```
+
+Key Features:
+
+- SwiftUI with MVVM architecture
+- Native Google Sign-In
+- Modular feature organization
+- Comprehensive test coverage
 
 ## Project Structure - Android
 
